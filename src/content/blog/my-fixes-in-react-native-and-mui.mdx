@@ -71,9 +71,11 @@ The fix is one line in the C++ that turns roles into traits, plus a test:
 The repro was two views in RNTester, one with the role and one with the old prop as the control, and the simulator's accessibility tree before and after:
 
 ```
-before  role="slider"                   traits: none
-        accessibilityRole="adjustable"  traits: adjustable
-after   role="slider"                   traits: adjustable
+role="slider"
+  before  traits: none
+  after   traits: adjustable
+accessibilityRole="adjustable"
+  traits: adjustable
 ```
 
 Meta imported the pull request and it landed the next day.

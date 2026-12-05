@@ -342,6 +342,14 @@ pre[data-language] > code {
 pre[data-language] [data-line] {
   padding: 0 1rem;
 }
+/* Phones: wrap long diff lines instead of hiding the change behind a sideways scroll.
+   Diffs only: wrapping breaks the column layout of plaintext tables. */
+@media (max-width: 640px) {
+  pre[data-language="diff"] [data-line] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
 pre[data-language] span {
   color: var(--shiki-light);
 }
