@@ -1,8 +1,8 @@
 const steps = [
-  ["1 · Find", "a small bug I hit"],
-  ["2 · Repro", "reruns in a minute"],
+  ["1 · Find", "a small, real bug"],
+  ["2 · Repro", "small enough to rerun"],
   ["3 · Control", "proves the cause"],
-  ["4 · Short PR", "plain words, CLA first"],
+  ["4 · Short PR", "says what wasn't checked"],
   ["5 · Review", "answer every comment"],
   ["Merged", "then the next one"],
 ] as const
@@ -10,7 +10,7 @@ const steps = [
 const isLast = (i: number) => i === steps.length - 1
 
 const ariaLabel =
-  "How I contribute upstream, as a loop: find a small bug I hit, build a repro that reruns in a minute, add a control that proves the cause, open a short pull request in plain words with the CLA signed first, answer every review comment, merged, then the next one."
+  "How I contribute upstream, as a loop: find a small, real bug, build a repro small enough to rerun, add a control that proves the cause, open a short pull request that says what wasn't checked, answer every review comment, merged, then the next one."
 
 /** Wide boxes snake: steps 1–3 left to right on top, 4–6 right to left below, so Merged sits under Find. */
 const COLUMNS = [40, 330, 620]

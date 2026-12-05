@@ -84,6 +84,8 @@ export const mdxComponents: MDXComponents = {
   VideoClip,
   PipelineDiagram,
   MethodDiagram,
+  /** A contribution's state, right under its heading: "Merged 30 Nov 2026", "Open, in review". */
+  Status: ({ children }: { children: React.ReactNode }) => <p className="-mt-2 mb-5 font-sans text-small text-ink-faint">{children}</p>,
   Image: ({ className, alt, ...props }: React.ComponentProps<typeof Image>) => (
     <Image
       {...props}
