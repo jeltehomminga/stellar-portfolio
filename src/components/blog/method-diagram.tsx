@@ -7,15 +7,16 @@ const steps = [
   ["Merged", "then the next one"],
 ] as const
 
-const isLast = (i: number) => i === steps.length - 1
+/** Box, title and subtitle colours: the plain steps, and Merged in the accent. */
+const plain = { box: "fill-paper-raised stroke-rule", title: "fill-ink", sub: "fill-ink-muted" }
+const accent = { box: "fill-accent", title: "fill-accent-ink", sub: "fill-accent-ink opacity-80" }
+const tone = (i: number) => (i === steps.length - 1 ? accent : plain)
 
 const ariaLabel =
   "How I contribute upstream, as a loop: find a small, real bug, build a repro small enough to rerun, add a control that proves the cause, open a short pull request that says what wasn't checked, answer every review comment, merged, then the next one."
 
 /** Wide boxes snake: steps 1–3 left to right on top, 4–6 right to left below, so Merged sits under Find. */
-const COLUMNS = [40, 330, 620]
-const ROWS = [40, 224]
-const wideBox = (i: number) => ({ x: COLUMNS[i < 3 ? i : 5 - i], y: ROWS[i < 3 ? 0 : 1] })
+const widePos = [[40, 40], [330, 40], [620, 40], [620, 224], [330, 224], [40, 224]] as const
 
 const wideArrows = ["M284 88 H326", "M574 88 H616", "M740 140 V220", "M616 272 H574", "M326 272 H284"]
 
@@ -33,22 +34,15 @@ const WideDiagram = () => (
       </marker>
     </defs>
     {steps.map(([title, sub], i) => {
-      const { x, y } = wideBox(i)
+      const [x, y] = widePos[i]
+      const t = tone(i)
       return (
         <g key={title}>
-          <rect
-            x={x}
-            y={y}
-            width="240"
-            height="96"
-            rx="8"
-            className={isLast(i) ? "fill-accent" : "fill-paper-raised stroke-rule"}
-            strokeWidth="1.5"
-          />
-          <text x={x + 20} y={y + 40} fontSize="22" fontWeight="600" className={isLast(i) ? "fill-accent-ink" : "fill-ink"}>
+          <rect x={x} y={y} width="240" height="96" rx="8" className={t.box} strokeWidth="1.5" />
+          <text x={x + 20} y={y + 40} fontSize="22" fontWeight="600" className={t.title}>
             {title}
           </text>
-          <text x={x + 20} y={y + 70} fontSize="16" className={isLast(i) ? "fill-accent-ink opacity-80" : "fill-ink-muted"}>
+          <text x={x + 20} y={y + 70} fontSize="16" className={t.sub}>
             {sub}
           </text>
         </g>
@@ -79,25 +73,20 @@ const TallDiagram = () => (
         <path d="M0 0 L10 5 L0 10 z" className="fill-ink-faint" />
       </marker>
     </defs>
-    {steps.map(([title, sub], i) => (
-      <g key={title}>
-        <rect
-          x="20"
-          y={rowY(i)}
-          width="296"
-          height="52"
-          rx="8"
-          className={isLast(i) ? "fill-accent" : "fill-paper-raised stroke-rule"}
-          strokeWidth="1.5"
-        />
-        <text x="36" y={rowY(i) + 22} fontSize="15" fontWeight="600" className={isLast(i) ? "fill-accent-ink" : "fill-ink"}>
-          {title}
-        </text>
-        <text x="36" y={rowY(i) + 41} fontSize="12" className={isLast(i) ? "fill-accent-ink opacity-80" : "fill-ink-muted"}>
-          {sub}
-        </text>
-      </g>
-    ))}
+    {steps.map(([title, sub], i) => {
+      const t = tone(i)
+      return (
+        <g key={title}>
+          <rect x="20" y={rowY(i)} width="296" height="52" rx="8" className={t.box} strokeWidth="1.5" />
+          <text x="36" y={rowY(i) + 22} fontSize="15" fontWeight="600" className={t.title}>
+            {title}
+          </text>
+          <text x="36" y={rowY(i) + 41} fontSize="12" className={t.sub}>
+            {sub}
+          </text>
+        </g>
+      )
+    })}
     <g className="fill-none stroke-ink-faint" strokeWidth="1.75" markerEnd="url(#method-arrow-tall)">
       {steps.slice(0, -1).map(([title], i) => (
         <path key={title} d={`M168 ${rowY(i) + 52} V${rowY(i + 1) - 4}`} />

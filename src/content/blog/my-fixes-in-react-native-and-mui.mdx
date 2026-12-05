@@ -86,7 +86,7 @@ Meta imported the pull request and it landed the next day.
 
 When the day the date grid keeps as its tab stop is disabled, for example a disabled `referenceDate`, keyboard users can't Tab into the grid. Tab goes from "Next month" straight past it.
 
-<VideoClip src="/videos/pr-clip-mui-x-23991.mp4" poster="/videos/pr-clip-mui-x-23991.jpg" caption="Before and after: Tab from Next month now lands on a day instead of skipping the grid, and focus moves on when the focused day turns disabled. Also in French, on a tablet and on a phone. 25 seconds." />
+<VideoClip src="/videos/pr-clip-mui-x-23991.mp4" poster="/videos/pr-clip-mui-x-23991.webp" caption="Before and after: Tab from Next month now lands on a day instead of skipping the grid, and focus moves on when the focused day turns disabled. Also in French, on a tablet and on a phone. 25 seconds." />
 
 The fix hands the tab stop to the closest enabled day in the same month. This one took 36 days and four review rounds. The maintainer found cases I had missed, like a month with every day disabled, and sent diffs for two of them. My reply to one was "Thanks, that is simpler than what I had." It was. The pull request ended with seven tests, and six of them fail without the fix.
 
@@ -96,7 +96,7 @@ The fix hands the tab stop to the closest enabled day in the same month. This on
 
 In react-native-css, the compiler behind NativeWind v5, every Tailwind `origin-*` class compiled to nothing on native, with a warning. A box with `origin-top-left animate-spin` still spun around its centre. The pull request compiles these classes to React Native's `transformOrigin`.
 
-<VideoClip src="/videos/pr-clip-rncss-609.mp4" poster="/videos/pr-clip-rncss-609.jpg" caption="Before and after on iOS: each box now turns around the corner its origin class names, spinning too. 29 seconds." />
+<VideoClip src="/videos/pr-clip-rncss-609.mp4" poster="/videos/pr-clip-rncss-609.webp" caption="Before and after on iOS: each box now turns around the corner its origin class names, spinning too. 29 seconds." />
 
 I [asked in an issue](https://github.com/nativewind/react-native-css/issues/509) first whether they would take a pull request for it. When the answer was yes, I opened it.
 
