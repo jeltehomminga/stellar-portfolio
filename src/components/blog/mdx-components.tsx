@@ -6,6 +6,7 @@ import { ThemeGrid } from "./theme-grid"
 import { LighthouseComparison } from "./lighthouse-comparison"
 import { VideoClip } from "./video-clip"
 import { PipelineDiagram } from "./pipeline-diagram"
+import { MethodDiagram } from "./method-diagram"
 
 type BlogImageProps = {
   src?: string
@@ -82,6 +83,7 @@ export const mdxComponents: MDXComponents = {
   LighthouseComparison,
   VideoClip,
   PipelineDiagram,
+  MethodDiagram,
   Image: ({ className, alt, ...props }: React.ComponentProps<typeof Image>) => (
     <Image
       {...props}
