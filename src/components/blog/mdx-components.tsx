@@ -75,8 +75,9 @@ export const mdxComponents: MDXComponents = {
       <table className="w-full border-collapse text-small" {...props} />
     </div>
   ),
-  th: (props) => <th className="border-b border-ink-faint px-3 py-2 text-left font-semibold" {...props} />,
-  td: (props) => <td className="border-b border-rule px-3 py-2 align-top" {...props} />,
+  // Phones: half the side padding, outer columns flush with the text, so tables fit a 320 px screen without a sideways scroll.
+  th: (props) => <th className="border-b border-ink-faint px-3 py-2 text-left font-semibold max-sm:px-1.5 max-sm:first:pl-0 max-sm:last:pr-0" {...props} />,
+  td: (props) => <td className="border-b border-rule px-3 py-2 align-top max-sm:px-1.5 max-sm:first:pl-0 max-sm:last:pr-0" {...props} />,
   img: BlogImage as MDXComponents["img"],
   Caption,
   ThemeGrid,
