@@ -38,7 +38,7 @@ The rest of this post is how they got there: the loop I use, the three fixes wit
 
 ## The loop
 
-**Find.** Most started with a bug I hit myself; the rest came from a project's own issue list. Small bugs are easier to prove and easier to review.
+**Find.** Some started with a bug I hit myself, others came from a project's own issue list. Small bugs are easier to prove and easier to review.
 
 **Repro.** Before I change any code, I make the bug happen in the smallest setup I can: one component, one command, a fresh simulator. The simslim repro is three commands. The MUI codemod repro is one: `npx @mui/codemod@9.5.0 --help`.
 
@@ -128,7 +128,7 @@ Some projects have had enough:
 - **Ghostty** asks you to disclose all AI use and to understand every line: ["Using AI to write code is fine. … What's not fine is submitting agent-generated slop without that understanding."](https://github.com/ghostty-org/ghostty/blob/main/CONTRIBUTING.md)
 - **GitHub** now lets maintainers limit pull requests to collaborators or switch them off, and [caps how many a contributor can have open](https://blog.github.com/open-source/maintainers/how-pull-request-limits-are-cutting-down-the-noise/). Pull requests opened by AI agents count toward that cap.
 
-I use an AI agent for this work too, so I want to be on the right side of that line. The tool isn't the problem: the MUI X maintainer who reviewed my date-picker fix marked two of his review findings with the AI model that found them. The problem is output nobody checked, sent by someone who can't answer for it.
+I use an AI agent for this work too, so I want to be on the right side of that line. The tool isn't the problem: the MUI X maintainer who reviewed my date-picker fix marked two review findings with the AI model that found them. The problem is output nobody checked, sent by someone who can't answer for it.
 
 This is what I do so a maintainer gets a fix, not a chore:
 
@@ -147,7 +147,7 @@ This is what I do so a maintainer gets a fix, not a chore:
 
 You don't have to be a maintainer to get a fix into a library you use every day. To start:
 
-- **Start with the bug you just worked around.** If it cost you an hour, it costs other people an hour too. The fix can be smaller than your workaround: mine for React Native was one line.
+- **Start with the bug you just worked around.** If it cost you an hour, it costs other people an hour too. The fix is often smaller than you expect: mine for React Native was one line.
 - **Look at the issue list.** Some open issues list several small bugs at once. My React Native fix took one role from [an issue](https://github.com/react/react-native/issues/50123) about roles that do nothing on iOS and Android.
 - **Expect small fixes to move fast.** Storybook merged mine the same day, simslim the next day, the MUI codemod in about a week.
 - **Be patient with the rest.** The Jest fix has had no review in a month. That's normal for a big project.
