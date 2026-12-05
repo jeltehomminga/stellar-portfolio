@@ -6,6 +6,7 @@ import { ThemeGrid } from "./theme-grid"
 import { LighthouseComparison } from "./lighthouse-comparison"
 import { VideoClip } from "./video-clip"
 import { PipelineDiagram } from "./pipeline-diagram"
+import { MethodDiagram } from "./method-diagram"
 
 type BlogImageProps = {
   src?: string
@@ -74,14 +75,18 @@ export const mdxComponents: MDXComponents = {
       <table className="w-full border-collapse text-small" {...props} />
     </div>
   ),
-  th: (props) => <th className="border-b border-ink-faint px-3 py-2 text-left font-semibold" {...props} />,
-  td: (props) => <td className="border-b border-rule px-3 py-2 align-top" {...props} />,
+  // Phones: half the side padding, outer columns flush with the text, so tables fit a 320 px screen without a sideways scroll.
+  th: (props) => <th className="border-b border-ink-faint px-3 py-2 text-left font-semibold max-sm:px-1.5 max-sm:first:pl-0 max-sm:last:pr-0" {...props} />,
+  td: (props) => <td className="border-b border-rule px-3 py-2 align-top max-sm:px-1.5 max-sm:first:pl-0 max-sm:last:pr-0" {...props} />,
   img: BlogImage as MDXComponents["img"],
   Caption,
   ThemeGrid,
   LighthouseComparison,
   VideoClip,
   PipelineDiagram,
+  MethodDiagram,
+  /** A contribution's state, right under its heading: "Merged 30 Nov 2026", "Open, in review". */
+  Status: ({ children }: { children: React.ReactNode }) => <p className="-mt-2 mb-5 font-sans text-small text-ink-faint">{children}</p>,
   Image: ({ className, alt, ...props }: React.ComponentProps<typeof Image>) => (
     <Image
       {...props}

@@ -54,11 +54,12 @@ Everything is a Server Component except the theme toggle and the hidden easter e
 | `app/not-found.tsx` | Server | Styled 404 with header, footer and links to work and writing |
 | `client-extras.tsx` | Client | Lazy-loads `cursor-trail.tsx` (`ssr: false`) |
 | `cursor-trail.tsx` | Client | Konami code → padel-ball cursor trail (hidden easter egg) |
-| `blog/mdx-components.tsx` | Server | MDX element map (headings, links, figures + captions, code, tables) |
+| `blog/mdx-components.tsx` | Server | MDX element map (headings, links, figures + captions, code, tables), plus `<Status>`: a faint line under a heading with a contribution's state ("Merged 30 Nov 2026") |
 | `blog/caption.tsx` | Server | Shared `<figcaption>` |
 | `blog/theme-grid.tsx`, `blog/lighthouse-comparison.tsx` | Server | Figure components used by the first post |
 | `blog/video-clip.tsx` | Server | `<VideoClip src poster caption />`: a video figure with native controls and `preload="none"`. Files in `public/videos/` are copied byte for byte, so each mp4 keeps the agent notes in its `comment` tag. A line under each clip says so, for agents reading the page |
 | `blog/pipeline-diagram.tsx` | Server | Inline SVG of the video studio pipeline, drawn with the colour tokens so it follows the theme toggle |
+| `blog/method-diagram.tsx` | Server | Inline SVG of the six-step contribution loop in the OSS post: two rows of three from `md` up, one column on phones, same colour tokens |
 
 MDX gotcha: `next-mdx-remote` strips `{…}` expressions, so JSX props in posts must be strings (`width="1200"`, not `width={1200}`).
 

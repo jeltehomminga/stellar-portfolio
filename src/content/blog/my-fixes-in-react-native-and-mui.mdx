@@ -1,0 +1,171 @@
+---
+title: "How my fixes got into React Native and MUI, and how yours can too"
+date: "2026-12-05"
+description: "In six weeks, five of my fixes were merged into React Native, MUI, Storybook for React Native and simslim. Where they ship, the loop behind them, and how you can start with your own."
+author: "Jelte Homminga"
+tags: ["open-source", "react-native", "mui", "accessibility", "testing"]
+featured: false
+---
+
+# How my fixes got into React Native and MUI, and how yours can too
+
+On 26 October a one-line fix of mine landed in React Native. It ships in React Native 0.89, which is in release candidates now. A month later a keyboard fix of mine landed in the MUI X date pickers, and it went out in v9.19.0 on 3 December.
+
+In six weeks, five of my fixes were merged: one in React Native, two in MUI, one in Storybook for React Native and one in simslim. Four have already shipped in a release, and the React Native one comes with 0.89.
+
+None of the fixes is big. If you build with these libraries, you can do this too, and this post shows how I go about it.
+
+I work with an AI agent, at a time when many maintainers are tired of AI pull requests. So this post is also about sending the kind they're glad to get.
+
+## Where my code ships
+
+| Library | My fix | Weekly npm downloads |
+| --- | --- | --- |
+| React Native | `role="slider"` is adjustable on iOS<br /><span className="text-ink-faint">0.89, in release candidates now</span> | 23.2 million |
+| MUI X date pickers | Tab reaches the day grid again<br /><span className="text-ink-faint">v9.19.0, 3&nbsp;Dec&nbsp;2026</span> | 7.9 million |
+| Storybook for React Native | Works with react-native-url-polyfill v4<br /><span className="text-ink-faint">v11.0.0 and v10.7.2</span> | 1.5 million |
+| MUI codemod | The CLI starts again with yargs 18<br /><span className="text-ink-faint">9.6.0, 23&nbsp;Nov&nbsp;2026</span> | 13,800 |
+| simslim | A doctor check for the Files app's Recents tab<br /><span className="text-ink-faint">v0.13.0</span> | Homebrew |
+
+Download counts are npm's for 28 November to 4 December 2026, for all versions. They show how widely each library is used, not how many installs have my fix yet.
+
+The rest of this post is how they got there: the loop I use, the three fixes with the best stories, and what I'd tell you if you want to start.
+
+<figure className="my-8">
+  <MethodDiagram />
+  <Caption>The loop behind every fix in this post.</Caption>
+</figure>
+
+## The loop
+
+**Find.** Some started with a bug I hit myself, others came from a project's own issue list. Small bugs are easier to prove and easier to review.
+
+**Repro.** Before I change any code, I make the bug happen in the smallest setup I can: one component, one command, a fresh simulator. The simslim repro is three commands. The MUI codemod repro is one: `npx @mui/codemod@9.5.0 --help`.
+
+**Control.** Next to the repro I put a case that works, so the difference points at the cause. For the MUI codemod the control was the version before, 9.4.0, which prints its help. For simslim I turned on five system services one at a time, and only one brought the Recents tab back.
+
+**Short PR.** The description says what broke, what changed, how I tested it, and what I didn't check. That last line answers the reviewer's first question before they ask it: "I haven't run it on Windows", or "Not checked: the legacy architecture."
+
+**Review.** I answer every comment and change what's asked. When a maintainer's version is simpler than mine, I take theirs.
+
+**Merged.** Then the next one.
+
+I do this with Claude Code: it builds the repro and drafts the text, and I check both before anything goes out.
+
+## React Native: sliders VoiceOver can adjust
+
+<Status>Merged 26&nbsp;Oct&nbsp;2026 · coming in React Native 0.89 · [#59463](https://github.com/react/react-native/pull/59463)</Status>
+
+On iOS with the new architecture, a view with `role="slider"` got no accessibility traits at all, while `accessibilityRole="adjustable"` on the same view worked. So VoiceOver didn't treat the slider as adjustable.
+
+The fix is one line in the C++ that turns roles into traits, plus a test:
+
+```diff
+-  if (string == "adjustable") {
++  if (string == "adjustable" || string == "slider") {
+     result = AccessibilityTraits::Adjustable;
+     return;
+   }
+```
+
+The repro was two views in RNTester, one with the role and one with the old prop as the control, and the simulator's accessibility tree before and after:
+
+```
+role="slider"
+  before  traits: none
+  after   traits: adjustable
+accessibilityRole="adjustable"
+  traits: adjustable
+```
+
+Meta imported the pull request and it landed the next day.
+
+## MUI X: Tab into the date grid again
+
+<Status>Merged 30&nbsp;Nov&nbsp;2026 · shipped in v9.19.0 · [#23991](https://github.com/mui/mui-x/pull/23991)</Status>
+
+When the day the date grid keeps as its tab stop is disabled, for example a disabled `referenceDate`, keyboard users can't Tab into the grid. Tab goes from "Next month" straight past it.
+
+<VideoClip src="/videos/pr-clip-mui-x-23991.mp4" poster="/videos/pr-clip-mui-x-23991.webp" caption="Before and after: Tab from Next month now lands on a day instead of skipping the grid, and focus moves on when the focused day turns disabled. Also in French, on a tablet and on a phone. 25 seconds." />
+
+The fix hands the tab stop to the closest enabled day in the same month. This one took 36 days and four review rounds. The maintainer found cases I had missed, like a month with every day disabled, and sent diffs for two of them. My reply to one was "Thanks, that is simpler than what I had." It was. The pull request ended with seven tests, and six of them fail without the fix.
+
+## NativeWind: origin-* classes on iOS and Android
+
+<Status>Open, in review · [#609](https://github.com/nativewind/react-native-css/pull/609)</Status>
+
+In react-native-css, the compiler behind NativeWind v5, every Tailwind `origin-*` class compiled to nothing on native, with a warning. A box with `origin-top-left animate-spin` still spun around its centre. The pull request compiles these classes to React Native's `transformOrigin`.
+
+<VideoClip src="/videos/pr-clip-rncss-609.mp4" poster="/videos/pr-clip-rncss-609.webp" caption="Before and after on iOS: each box now turns around the corner its origin class names, spinning too. 29 seconds." />
+
+I [asked in an issue](https://github.com/nativewind/react-native-css/issues/509) first whether they would take a pull request for it. When the answer was yes, I opened it.
+
+## Smaller fixes
+
+| Project | Fix | Status |
+| --- | --- | --- |
+| [MUI codemod](https://github.com/mui/material-ui/pull/49574) | The CLI crashed on start after the move to yargs 18: `TypeError: yargs.command is not a function`. The fix is two lines. | Shipped in 9.6.0 |
+| [Storybook for React Native](https://github.com/storybookjs/react-native/pull/953) | Allow react-native-url-polyfill v4, so apps on v4 don't get a second copy of it. Merged the same day. | Shipped in v11.0.0 |
+| [simslim](https://github.com/MobAI-App/simslim/pull/63) | A doctor check for the Files app's Recents tab, which needs one search service to stay on. | Shipped in v0.13.0 |
+| [Jest](https://github.com/jestjs/jest/pull/16531) | Failing assertions on large objects got slow in Jest 30, because one check threw and caught an error for every `null`. A loop of 20,000 of those checks goes from 48 ms to 0.2 ms. | Open, in review |
+
+## Bug reports with a repro
+
+Not every bug needs a pull request first. These three wait for the maintainers, each with a repro and a control.
+
+| Project | Bug | Status |
+| --- | --- | --- |
+| [Auth0.Android](https://github.com/auth0/Auth0.Android/issues/1127) | Logins with DPoP fail on phones with a broken IPv6 route, because the client never tries the next address. A small Java program puts a dead address first; OkHttp's default client, the control, moves on and succeeds. | Open, team replied |
+| [NativeWind](https://github.com/nativewind/nativewind/issues/1876) | `@theme { --font-sans }` has no effect on iOS and Android in v5. The repro app prints what `font-sans` resolves to; the control branch uses `:root` and gets Courier on both. | Open |
+| [expo-mcp](https://github.com/expo/expo-mcp/issues/33) | The log collector connects to Metro without an `Origin` header, gets a 401 and returns nothing. A Node script shows both sides: rejected without the header, connected with it. | Open |
+
+## Pull requests maintainers want to review
+
+Not every maintainer is happy to see a pull request from a stranger right now. AI agents made pull requests cheap to open, and reviewing one still takes a person as long as it ever did. GitHub put it in one line in February: ["The cost to create has dropped but the cost to review has not."](https://blog.github.com/open-source/maintainers/welcome-to-the-eternal-september-of-open-source-heres-what-we-plan-to-do-for-maintainers/)
+
+Some projects have had enough:
+
+- **curl** [ended its bug bounty](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/) in January. "Not even one in twenty was real," and Daniel Stenberg named "the mind-numbing AI slop" as one of the reasons.
+- **tldraw** began ["automatically closing pull requests from external contributors"](https://github.com/tldraw/tldraw/issues/7695), as a temporary policy.
+- **Ghostty** asks you to disclose all AI use and to understand every line: ["Using AI to write code is fine. … What's not fine is submitting agent-generated slop without that understanding."](https://github.com/ghostty-org/ghostty/blob/main/CONTRIBUTING.md)
+- **GitHub** now lets maintainers limit pull requests to collaborators or switch them off, and [caps how many a contributor can have open](https://blog.github.com/open-source/maintainers/how-pull-request-limits-are-cutting-down-the-noise/). Pull requests opened by AI agents count toward that cap.
+
+I use an AI agent for this work too, so I want to be on the right side of that line. The tool isn't the problem: the MUI X maintainer who reviewed my date-picker fix marked two review findings with the AI model that found them. The problem is output nobody checked, sent by someone who can't answer for it.
+
+This is what I do so a maintainer gets a fix, not a chore:
+
+- **Ask first when it's more than a bug fix.** For NativeWind I asked in an issue whether they would take a pull request, and opened it after the yes.
+- **Prove the bug before the fix.** A repro, a control, and tests that fail without the change: six of the seven MUI X tests fail without it, and eleven tests in the NativeWind pull request fail on main.
+- **Keep the diff on one thing.** The React Native fix is +8/−1 and the MUI codemod fix +2/−1. No cleanups on the side.
+- **Be able to explain every line without the agent.** That's Ghostty's rule, and it's a good one for every project.
+- **Run the project's own checks** before its CI has to: the tests, the type-check, the linter.
+- **Say what you didn't check.** Most of my pull requests have a line like "Not checked: the legacy architecture." Slop claims everything works.
+- **Write short and plain.** What broke, what changed, how you tested it. Don't repeat the diff in prose; the reviewer can read it.
+- **Follow the project's rules, including its AI policy.** If it asks you to disclose AI use, disclose it.
+- **Stay for every round of review.** MUI X took four, and when the maintainer's version was simpler than mine, I took theirs.
+- **Don't flood a project.** One or two open pull requests at a time is plenty.
+
+## Your turn
+
+You don't have to be a maintainer to get a fix into a library you use every day. To start:
+
+- **Start with the bug you just worked around.** If it cost you an hour, it costs other people an hour too. The fix is often smaller than you expect: mine for React Native was one line.
+- **Look at the issue list.** Some open issues list several small bugs at once. My React Native fix took one role from [an issue](https://github.com/react/react-native/issues/50123) about roles that do nothing on iOS and Android.
+- **Expect small fixes to move fast.** Storybook merged mine the same day, simslim the next day, the MUI codemod in about a week.
+- **Be patient with the rest.** The Jest fix has had no review in a month. That's normal for a big project.
+
+Maintainers are kind to small, careful pull requests. "Thanks!", "lgtm. Thank you!" and "once again, appreciate the contribution" all came in these six weeks.
+
+So pick one bug this week. Make it small, prove it, and open the pull request. Your code could ship in a library that's downloaded millions of times a week.
+
+## How the clips were made
+
+The two clips in this post were filmed by pr-clip, the open-source video studio I wrote about in [my last post](/blog/ai-video-studio-pr-clips). An AI agent films the before and after of a pull request, which is why each clip carries notes for other agents. For app clips it runs the iOS simulator through simslim, the same simslim as in the table above.
+
+## Thanks
+
+Thank you to the maintainers who reviewed and merged these, and to everyone who looks after these projects.
+
+---
+
+_Jelte Homminga is an AI-first Frontend Engineer at [Stellar Web Development](https://stellar-web.dev), building enterprise-grade web and mobile apps from Bali. Connect on [LinkedIn](https://linkedin.com/in/jeltehomminga) or check out his work on [GitHub](https://github.com/jeltehomminga)._
