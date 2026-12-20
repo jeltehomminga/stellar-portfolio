@@ -24,6 +24,12 @@ const sitemap = (): MetadataRoute.Sitemap => {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: "https://stellar-web.dev/anti-a11y",
+      lastModified: new Date("2026-12-20"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...blogEntries,
   ]
 }
