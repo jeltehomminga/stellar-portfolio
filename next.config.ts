@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 512],
     qualities: [60, 75],
   },
+  // The game shares its results with a link per level.
+  redirects: async () => [{ source: "/anti-a11y/:level(\\d)", destination: "/anti-a11y", permanent: false }],
   experimental: {
     inlineCss: true,
     viewTransition: true,
