@@ -79,8 +79,8 @@ const AntiA11y = () => (
 
     <h2>Who made it</h2>
     <p>
-      I’m Jelte Homminga, an accessibility developer for mobile apps. I design and build apps that work for everyone,
-      and this game is how I explain why that matters. I built it with React Native. See <Link className="link" href="/#work">my other work</Link>, read{" "}
+      I’m Jelte Homminga, an accessibility developer. I design and build websites and apps that work for everyone, and
+      this game is how I explain why that matters. I built it with React Native. See <Link className="link" href="/#work">my other work</Link>, read{" "}
       <Link className="link" href="/blog">what I write</Link>, or{" "}
       <a className="link" href="mailto:stellarweb.bali@gmail.com">email me at stellarweb.bali@gmail.com</a>.
     </p>
