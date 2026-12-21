@@ -50,8 +50,8 @@ const Accessibility = () => (
         Motion, and with an external keyboard on Android.
       </li>
       <li>
-        December 2026: the menu, How to play, sharing and every fixed screen and lesson played with VoiceOver on iPhone
-        and iPad simulators, and with TalkBack on an Android emulator. On a real iPhone: levels 1 and 3 so far.
+        December 2026: the menu, How to play, sharing and every fixed screen and lesson played with VoiceOver on a real
+        iPhone and on iPhone and iPad simulators, and with TalkBack on an Android emulator.
       </li>
     </ul>
 
