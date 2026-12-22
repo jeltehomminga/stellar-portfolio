@@ -42,7 +42,7 @@ const Accessibility = () => (
     <h2>How I test it</h2>
     <ul>
       <li>
-        Automated tests on every change, including contrast checks of every colour pair in light and dark mode.
+        Automated tests on every change, including contrast checks of the colour pairs we list, in light and dark mode.
       </li>
       <li>My own accessibility checker, run on the iOS Simulator, on every screen.</li>
       <li>
