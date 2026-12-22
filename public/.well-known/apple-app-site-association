@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "QLAC54V565.dev.stellarweb.antia11y"
+        ],
+        "components": [
+          {
+            "/": "/anti-a11y/?",
+            "comment": "One character: a level number. Never /privacy or /accessibility."
+          }
+        ]
+      }
+    ]
+  }
+}
