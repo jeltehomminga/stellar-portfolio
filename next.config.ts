@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   },
   // The game shares its results with a link per level.
   redirects: async () => [{ source: "/anti-a11y/:level(\\d)", destination: "/anti-a11y", permanent: false }],
+  // Apple's file has no extension, so its type has to be set here.
+  headers: async () => [
+    { source: "/.well-known/apple-app-site-association", headers: [{ key: "Content-Type", value: "application/json" }] },
+  ],
   experimental: {
     inlineCss: true,
     viewTransition: true,

@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.stellarweb.antia11y",
+      "sha256_cert_fingerprints": [
+        "9F:7B:75:78:7C:6C:AB:26:2F:B5:56:C6:62:32:8E:8E:BB:66:3C:E9:90:9D:42:46:8F:63:09:9A:39:1D:1B:4A",
+        "B9:94:2C:A6:8B:7E:C5:2D:EA:53:50:7A:64:BF:47:3B:D6:89:9A:37:BC:01:2A:FD:1F:D7:56:75:2E:AC:C6:E2",
+        "CD:36:5D:77:1E:34:A3:C2:EC:4C:BE:C9:5F:5E:B9:8C:10:DE:8F:01:31:ED:B4:D6:B9:8C:E9:34:17:ED:FD:07"
+      ]
+    }
+  }
+]
