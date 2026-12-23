@@ -40,9 +40,9 @@ const AntiA11y = () => (
       free mobile game that turns the worst app habits into a game.
     </p>
     <p>
-      The beta is open:{" "}
-      <a className="link" href="https://testflight.apple.com/join/SRcRqkVP">play Anti-A11y on iPhone or iPad with TestFlight</a>. The App
-      Store and Google Play are next.
+      Get Anti-A11y for free:{" "}
+      <a className="link" href="https://apps.apple.com/app/id6848443396">on the App Store for iPhone and iPad</a>, or{" "}
+      <a className="link" href="https://play.google.com/store/apps/details?id=dev.stellarweb.antia11y">on Google Play for Android phones and tablets</a>.
     </p>
 
     <h2>How it works</h2>
