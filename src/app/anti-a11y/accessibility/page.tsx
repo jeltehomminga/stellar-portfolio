@@ -77,10 +77,6 @@ const Accessibility = () => (
     <h2>Known problems</h2>
     <ul>
       <li>
-        In Form maze on Android, with a hardware keyboard, the focus jumps back up after the last field: to “Skip to the
-        fix” on the broken screen, and to the timer on the fixed one. The Tab key brings you back to the form.
-      </li>
-      <li>
         The password field on the fixed Password roulette screen is not set up for password managers, because their
         suggestions would break the level’s joke rules.
       </li>
