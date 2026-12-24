@@ -25,8 +25,7 @@ const Accessibility = () => (
     <p>
       On the App Store, my accessibility labels leave the broken screens out. What each one locks out: Draw to accept and
       Wipe the rain can’t be played with VoiceOver. Shipped on vibes is too pale to read. Silent Submit marks mistakes by
-      colour only. In Dodging Reject, one button stays tiny at large text. On iPhone and iPad, all broken screens stay
-      light in dark mode. The game is not tested with Voice Control yet.
+      colour only. In Dodging Reject, one button stays tiny at large text. The game is not tested with Voice Control yet.
     </p>
     <p>
       Each level starts with a screen that breaks one WCAG rule on purpose, as teaching material. These screens are not
@@ -62,10 +61,7 @@ const Accessibility = () => (
         Text follows your system text size. Most text grows to the largest accessibility sizes; headings and the timer
         stop at 200%.
       </li>
-      <li>
-        The app follows your settings for dark mode, Reduce Motion and bold text. On iPhone and iPad, the broken screens
-        stay light for now.
-      </li>
+      <li>The app follows your settings for dark mode, Reduce Motion and bold text.</li>
       <li>Portrait and landscape both work.</li>
       <li>
         Every action has a tap alternative. Nothing needs dragging, drawing or a gesture, except on the broken screens.
