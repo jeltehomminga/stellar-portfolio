@@ -74,6 +74,10 @@ const Accessibility = () => (
     <h2>Known problems</h2>
     <ul>
       <li>
+        On Android, if you play with a keyboard only, you can start a level but not reach its buttons. I am working on a
+        fix.
+      </li>
+      <li>
         The password field on the fixed Password roulette screen is not set up for password managers, because their
         suggestions would break the level’s joke rules.
       </li>
